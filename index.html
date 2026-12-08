@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuitVox: the quit coach that talks you through cravings</title>
+<meta name="description" content="QuitVox is a quit coach for smoking, vaping, snus and nicotine pouches. Seven coaches with their own voices talk you through cravings, out loud.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="canonical" href="https://quitvox.com/">
+<meta property="og:title" content="QuitVox: the quit coach that talks you through cravings">
+<meta property="og:description" content="Seven coaches with their own voices. A 90-second rescue when a craving hits. Free tracking.">
+<meta property="og:image" content="https://quitvox.com/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0C1014;
+  --card: #151C22;
+  --card-2: #1B242C;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #F1F5F4;
+  --muted: #9DACB2;
+  --mint: #4ADE80;
+  --cyan: #38BDF8;
+  --red: #F0533F;
+  --accent: #38BDF8;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.grad {
+  background: linear-gradient(100deg, var(--mint), var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--mint); margin-bottom: 14px;
+}
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 34rem; }
+section { padding: 110px 0; position: relative; }
+
+/* ---------- nav ---------- */
+nav {
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(12, 16, 20, 0.72);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 1.25rem; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.navlinks { display: flex; align-items: center; gap: 28px; font-size: 0.93rem; color: var(--muted); }
+.navlinks a { text-decoration: none; transition: color 0.2s; }
+.navlinks a:hover { color: var(--text); }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+  background: linear-gradient(100deg, var(--mint), var(--cyan)); color: #06120C; text-decoration: none;
+}
+
+/* ---------- hero ---------- */
+.hero { padding: 84px 0 120px; }
+.hero::before {
+  content: ''; position: absolute; inset: -20% -10% auto -10%; height: 760px; z-index: -1;
+  background:
+    radial-gradient(520px 380px at 72% 42%, rgba(56, 189, 248, 0.20), transparent 70%),
+    radial-gradient(520px 420px at 22% 30%, rgba(74, 222, 128, 0.14), transparent 70%);
+}
+.hero .wrap { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(2.7rem, 6.2vw, 4.6rem); margin-bottom: 22px; }
+.hero h1 em { font-style: italic; font-weight: 500; }
+.hero .lead { font-size: 1.18rem; margin-bottom: 30px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.store {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 20px; border-radius: 14px; background: #fff; color: #0C1014; text-decoration: none;
+}
+.store svg { width: 24px; height: 24px; }
+.store small { display: block; font-size: 0.68rem; line-height: 1; opacity: 0.7; font-weight: 500; }
+.store b { display: block; font-size: 1.05rem; line-height: 1.25; font-weight: 700; }
+.store.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.hero-note { margin-top: 18px; color: var(--muted); font-size: 0.9rem; }
+.hero-note span { color: var(--text); }
+
+.stage { position: relative; display: grid; place-items: center; min-height: 600px; }
+.phone {
+  position: relative; width: 290px; border-radius: 46px; padding: 9px;
+  background: linear-gradient(160deg, #2A343D, #0E1317);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+.phone img { border-radius: 38px; width: 100%; }
+.stage .rings { position: absolute; inset: 0; display: grid; place-items: center; z-index: -1; }
+.stage .rings i {
+  position: absolute; border-radius: 50%; border: 1px solid rgba(74, 222, 128, 0.22);
+  animation: pulse 5s ease-out infinite;
+}
+.stage .rings i:nth-child(1) { width: 380px; height: 380px; }
+.stage .rings i:nth-child(2) { width: 380px; height: 380px; animation-delay: 1.6s; }
+.stage .rings i:nth-child(3) { width: 380px; height: 380px; animation-delay: 3.2s; }
+@keyframes pulse { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+.orbit {
+  position: absolute; width: 74px; height: 74px; border-radius: 50%; overflow: hidden;
+  border: 2px solid var(--c); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 55%, transparent);
+  animation: bob 6s ease-in-out infinite;
+}
+.orbit:nth-of-type(1) { top: 8%; left: 4%; }
+.orbit:nth-of-type(2) { top: 38%; left: -3%; animation-delay: -2s; width: 62px; height: 62px; }
+.orbit:nth-of-type(3) { top: 12%; right: 2%; animation-delay: -1s; }
+.orbit:nth-of-type(4) { bottom: 16%; right: -2%; animation-delay: -3s; width: 84px; height: 84px; }
+.orbit:nth-of-type(5) { bottom: 8%; left: 6%; animation-delay: -4s; width: 66px; height: 66px; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+.wave { display: flex; align-items: center; gap: 5px; height: 34px; margin-bottom: 26px; }
+.wave i {
+  width: 5px; border-radius: 3px; background: linear-gradient(180deg, var(--mint), var(--cyan));
+  animation: talk 1.1s ease-in-out infinite;
+}
+@keyframes talk { 0%, 100% { height: 18%; } 50% { height: 100%; } }
+.wave span { margin-left: 10px; color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- coaches ---------- */
+.coaches { background: linear-gradient(180deg, transparent, rgba(21, 28, 34, 0.55) 30%, transparent); }
+.coach-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; margin-top: 54px; }
+.feature {
+  position: relative; border-radius: 28px; padding: 36px; background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 0 90px color-mix(in srgb, var(--accent) 16%, transparent);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.feature .portrait {
+  width: 150px; height: 150px; border-radius: 50%; overflow: hidden; margin-bottom: 22px;
+  border: 3px solid var(--accent); box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 50%, transparent);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.feature .tag {
+  position: absolute; top: 28px; right: 28px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
+  color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.feature h3 { font-size: 1.9rem; margin-bottom: 4px; }
+.feature .desc { color: var(--muted); margin-bottom: 20px; }
+.feature blockquote {
+  font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; min-height: 4.2em;
+}
+.feature blockquote::before { content: '“'; color: var(--accent); }
+.feature blockquote::after { content: '”'; color: var(--accent); }
+.feature .voice { margin-top: 18px; color: var(--accent); font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.picker button {
+  all: unset; cursor: pointer; text-align: center; padding: 14px 6px; border-radius: 20px;
+  border: 1px solid transparent; transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.picker button:hover { background: var(--card); transform: translateY(-3px); }
+.picker button[aria-pressed="true"] { background: var(--card); border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+.picker button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.picker img { width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 10px; border: 2px solid var(--c); }
+.picker b { display: block; font-size: 0.86rem; font-weight: 600; line-height: 1.2; }
+.picker small { color: var(--muted); font-size: 0.72rem; }
+
+/* ---------- rescue ---------- */
+.rescue .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.steps { list-style: none; margin-top: 28px; display: grid; gap: 14px; }
+.steps li { display: flex; gap: 14px; align-items: flex-start; color: var(--muted); }
+.steps li b { color: var(--text); font-weight: 600; }
+.steps li::before {
+  content: ''; flex: none; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%;
+  background: var(--red); box-shadow: 0 0 14px var(--red);
+}
+.demo {
+  border-radius: 32px; padding: 40px 28px; text-align: center;
+  background: radial-gradient(120% 90% at 50% 0%, #2A1712, var(--card) 62%);
+  border: 1px solid rgba(240, 83, 63, 0.28);
+}
+.ring { position: relative; width: 230px; height: 230px; margin: 0 auto 22px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 10; }
+.ring .track { stroke: rgba(255, 255, 255, 0.08); }
+.ring .bar { stroke: #FB8B3C; stroke-linecap: round; stroke-dasharray: 628.3; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; }
+.ring .inner { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 2px; }
+.ring .time { font-family: var(--serif); font-size: 3rem; font-weight: 600; line-height: 1; }
+.ring .cue { color: #FB8B3C; font-weight: 600; font-size: 0.95rem; min-height: 1.5em; }
+.breath {
+  position: absolute; inset: 26px; border-radius: 50%; background: rgba(251, 139, 60, 0.10);
+  transform: scale(0.82); transition: transform 4s ease-in-out;
+}
+.breath.in { transform: scale(1); }
+.caption { font-family: var(--serif); font-size: 1.2rem; min-height: 3.2em; max-width: 22rem; margin: 0 auto 22px; }
+.craving-btn {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 30px; border-radius: 16px; font-weight: 700; font-size: 1.05rem; color: #fff;
+  background: linear-gradient(180deg, #F86A4C, var(--red)); box-shadow: 0 14px 34px rgba(240, 83, 63, 0.35);
+  transition: transform 0.15s;
+}
+.craving-btn:hover { transform: translateY(-2px); }
+.craving-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.demo small { display: block; margin-top: 14px; color: var(--muted); font-size: 0.8rem; }
+
+/* ---------- track ---------- */
+.track-sec .wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: center; }
+.track-sec .phone { width: 270px; margin: 0 auto; }
+.calc { margin-top: 30px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); padding: 26px; }
+.calc label { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+.calc label b { color: var(--text); }
+.calc input[type=range] { width: 100%; accent-color: var(--mint); margin-bottom: 18px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; }
+.stat { background: var(--card-2); border-radius: 16px; padding: 14px; }
+.stat b { display: block; font-family: var(--serif); font-size: 1.55rem; line-height: 1.1; }
+.stat span { color: var(--muted); font-size: 0.78rem; }
+.calc p { margin-top: 12px; color: var(--muted); font-size: 0.78rem; }
+
+/* ---------- slips ---------- */
+.slip { padding: 0 0 110px; }
+.slip .card {
+  border-radius: 28px; padding: 54px 40px; text-align: center; border: 1px solid var(--line);
+  background: linear-gradient(120deg, rgba(74, 222, 128, 0.10), rgba(56, 189, 248, 0.10));
+}
+.slip h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 12px; }
+.slip p { color: var(--muted); max-width: 36rem; margin: 0 auto; }
+
+/* ---------- pricing ---------- */
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 50px; }
+.plan { border-radius: 26px; padding: 34px; background: var(--card); border: 1px solid var(--line); }
+.plan.pro { border-color: rgba(74, 222, 128, 0.45); box-shadow: 0 0 80px rgba(74, 222, 128, 0.10); }
+.plan h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.plan .price { font-family: var(--serif); font-size: 2.4rem; font-weight: 600; margin: 10px 0 2px; }
+.plan .price small { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+.plan .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+.plan ul { list-style: none; display: grid; gap: 10px; }
+.plan li { display: flex; gap: 10px; color: var(--muted); font-size: 0.96rem; }
+.plan li::before { content: '✓'; color: var(--mint); font-weight: 700; }
+.fine { margin-top: 20px; color: var(--muted); font-size: 0.82rem; max-width: 50rem; }
+
+/* ---------- privacy + faq ---------- */
+.trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+.trust div { border-radius: 22px; padding: 26px; background: var(--card); border: 1px solid var(--line); }
+.trust h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.trust p { color: var(--muted); font-size: 0.94rem; }
+.faq { max-width: 760px; margin: 44px auto 0; }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 1.04rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::after { content: '+'; color: var(--mint); font-size: 1.3rem; line-height: 1; }
+details[open] summary::after { content: '–'; }
+details p { color: var(--muted); margin-top: 10px; }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 44px 0 60px; color: var(--muted); font-size: 0.86rem; }
+footer .wrap { display: grid; gap: 18px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 22px; }
+footer .links a { text-decoration: none; }
+footer .links a:hover { color: var(--text); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.on { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  section { padding: 76px 0; }
+  .hero { padding: 48px 0 76px; }
+  .hero .wrap, .coach-grid, .rescue .wrap, .track-sec .wrap, .plans, .trust { grid-template-columns: 1fr; }
+  .navlinks a:not(.pill) { display: none; }
+  .stage { min-height: 560px; }
+  .coach-grid { gap: 30px; }
+  .track-sec .phone { order: 2; }
+  .feature blockquote { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="">QuitVox</a>
+    <div class="navlinks">
+      <a href="#coaches">Coaches</a>
+      <a href="#rescue">Craving Rescue</a>
+      <a href="#tracking">Tracking</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://stringcode.io/quitvox/support/">Support</a>
+      <a class="pill" href="#pricing">Coming soon</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="wave" aria-hidden="true">
+        <i style="animation-delay:-0.9s"></i><i style="animation-delay:-0.3s"></i><i style="animation-delay:-0.7s"></i><i style="animation-delay:-0.1s"></i><i style="animation-delay:-0.5s"></i><i style="animation-delay:-0.8s"></i><i style="animation-delay:-0.2s"></i>
+        <span>A quit coach with a voice</span>
+      </div>
+      <h1>Cravings pass.<br><span class="grad">Your coach</span> talks you through, <em>out loud.</em></h1>
+      <p class="lead">QuitVox is a quit coach for smoking, vaping, snus and nicotine pouches. Pick one of seven coaches, tap “I’m craving”, and ride it out together in 90 seconds.</p>
+      <div class="cta-row">
+        <span class="store" aria-label="Coming soon to the App Store">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.77 1.1 1.68 2.34 2.87 2.3 1.15-.05 1.59-.75 2.98-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.03-1.12 2.79-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.44-3.67zM14.1 5.86c.63-.77 1.06-1.84.94-2.9-.91.04-2.02.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+          <span><small>Coming soon to the</small><b>App Store</b></span>
+        </span>
+        <span class="store ghost"><span><small>Android</small><b>To follow</b></span></span>
+      </div>
+      <p class="hero-note"><span>No sign-up. No ads.</span> Tracking and Craving Rescue are free.</p>
+    </div>
+
+    <div class="stage">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="orbit" style="--c:#A3A86B"><img src="assets/coach-drill.jpg" alt=""></div>
+      <div class="orbit" style="--c:#B5D334"><img src="assets/coach-goblinHunter.jpg" alt=""></div>
+      <div class="orbit" style="--c:#A78BFA"><img src="assets/coach-darkLord.jpg" alt=""></div>
+      <div class="orbit" style="--c:#38BDF8"><img src="assets/coach-balanced.jpg" alt=""></div>
+      <div class="orbit" style="--c:#86C79A"><img src="assets/coach-calm.jpg" alt=""></div>
+      <div class="phone"><img src="assets/rescue-announcer.jpg" alt="Craving Rescue in QuitVox: a 90-second countdown ring around the Arena Announcer coach, with his words as a caption"></div>
+    </div>
+  </div>
+</header>
+
+<section class="coaches" id="coaches">
+  <div class="wrap">
+    <p class="eyebrow reveal">Seven coaches</p>
+    <h2 class="reveal">Choose who talks<br>you through it.</h2>
+    <p class="lead reveal" style="margin-top:16px">From calm to commanding, each coach has their own AI voice and their own way of putting a craving in its place. Tap one.</p>
+
+    <div class="coach-grid">
+      <div class="feature reveal" id="feature" aria-live="polite">
+        <span class="tag" id="f-tag">Free</span>
+        <div class="portrait"><img id="f-img" src="assets/coach-balanced.jpg" alt=""></div>
+        <h3 id="f-name">Balanced</h3>
+        <p class="desc" id="f-desc">Steady, practical, supportive.</p>
+        <blockquote id="f-quote">You are not starting over. You are continuing.</blockquote>
+        <p class="voice"><span aria-hidden="true">♪</span><span id="f-voice">Clear grounded voice</span></p>
+      </div>
+      <div class="picker reveal" id="picker" role="group" aria-label="Coaches"></div>
+    </div>
+  </div>
+</section>
+
+<section class="rescue" id="rescue">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--red)">Craving Rescue</p>
+      <h2>One tap when<br>the urge hits.</h2>
+      <p class="lead" style="margin-top:16px">A craving peaks and fades. Rescue gives you something to do for the 90 seconds in between, so you ride the urge out instead of fighting it.</p>
+      <ul class="steps">
+        <li><span><b>Your coach’s voice guide</b> and a breathing cue, round by round. Still craving? Go again.</li>
+        <li><span><b>Keep your hands busy</b> with a glowing fidget field or a match-pairs game.</li>
+        <li><span><b>Works offline</b> with a built-in voice guide, and before you’ve set up a plan.</li>
+        <li><span><b>On your Lock Screen:</b> the Rescue widget on iPhone puts the tap one glance away.</li>
+      </ul>
+    </div>
+    <div class="demo reveal">
+      <div class="ring">
+        <svg viewBox="0 0 230 230" aria-hidden="true">
+          <circle class="track" cx="115" cy="115" r="100"/>
+          <circle class="bar" id="bar" cx="115" cy="115" r="100"/>
+        </svg>
+        <div class="breath" id="breath"></div>
+        <div class="inner">
+          <div class="time" id="time">01:30</div>
+          <div class="cue" id="cue">Try it here</div>
+        </div>
+      </div>
+      <p class="caption" id="caption">You can ride this out.</p>
+      <button class="craving-btn" id="go" type="button"><span aria-hidden="true">⚡</span><span id="go-label">I’m craving</span></button>
+      <small>A taste of the round. In the app, your coach says it out loud.</small>
+    </div>
+  </div>
+</section>
+
+<section class="track-sec" id="tracking">
+  <div class="wrap">
+    <div class="phone reveal"><img src="assets/progress-balanced.jpg" alt="The Progress screen in QuitVox on day 6: money saved, cigarettes avoided, cravings beaten and a savings goal"></div>
+    <div class="reveal">
+      <p class="eyebrow">Honest tracking</p>
+      <h2>See what quitting<br>gives back.</h2>
+      <p class="lead" style="margin-top:16px">A day counter, money saved, uses avoided and every craving you’ve outlasted. Earn achievements, set a savings goal, and share a progress card when you’re proud of it.</p>
+      <div class="calc">
+        <label for="spend">Daily spend <b id="spend-out">8</b></label>
+        <input id="spend" type="range" min="1" max="30" value="8">
+        <label for="days">Days nicotine-free <b id="days-out">30</b></label>
+        <input id="days" type="range" min="1" max="365" value="30">
+        <div class="stats">
+          <div class="stat"><b id="s-money">240</b><span>saved, in your currency</span></div>
+          <div class="stat"><b id="s-year">2,920</b><span>in a year</span></div>
+          <div class="stat"><b id="s-days">30</b><span>days free</span></div>
+        </div>
+        <p>An estimate from what you enter, the same way the app works it out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slip">
+  <div class="wrap">
+    <div class="card reveal">
+      <h2>A slip is information,<br>not a verdict.</h2>
+      <p>Log it without shame. Your achievements and the cravings you’ve beaten stay, and you choose whether to keep your quit date or restart the count.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow reveal">Free and Premium</p>
+    <h2 class="reveal">Quitting shouldn’t<br>sit behind a paywall.</h2>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free</h3>
+        <div class="price">0</div>
+        <p class="sub">Everything you need to quit and keep count.</p>
+        <ul>
+          <li>All tracking, achievements and savings goal</li>
+          <li>Craving Rescue with its voice guide and both activities</li>
+          <li>Balanced and Calm Support</li>
+          <li>Personal coach messages to read</li>
+          <li>One personal rescue voice message to try</li>
+          <li>The Rescue widget on iPhone</li>
+        </ul>
+      </div>
+      <div class="plan pro reveal">
+        <h3 class="grad" style="display:inline-block">QuitVox Premium</h3>
+        <div class="price">$39.99 <small>a year, or $6.99 a month</small></div>
+        <p class="sub">The yearly plan starts with a 1-week free trial.</p>
+        <ul>
+          <li>All seven coaches</li>
+          <li>A new personal voice message every day</li>
+          <li>Personal voice messages in Craving Rescue</li>
+          <li>Spoken in your coach’s language: nine to choose from</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine reveal">Prices are in US dollars and vary by country; the App Store shows your local price, the renewal terms and any trial before you confirm. Premium renews until you cancel. Fair use: one new daily voice message a day, five new rescue voice messages a week and 10 minutes of new voice a week. Replays are free.</p>
+
+    <div class="trust">
+      <div class="reveal"><h3>No account to make</h3><p>QuitVox starts with a guest account. No email, no password, and your name is optional.</p></div>
+      <div class="reveal"><h3>AI only if you say so</h3><p>Personal messages are written by AI. Nothing is sent to an AI service until you allow it, and you can change your mind in Settings.</p></div>
+      <div class="reveal"><h3>No ads, ever sold</h3><p>No advertising, no tracking SDKs, and your data is never sold. Delete your account and data in the app at any time.</p></div>
+    </div>
+
+    <div class="faq">
+      <details class="reveal"><summary>Is QuitVox a medical treatment?</summary><p>No. QuitVox is a support and motivation tool, not a medical device, and it gives no medical advice. For medical help with nicotine dependence, talk to a health professional.</p></details>
+      <details class="reveal"><summary>What can I quit with it?</summary><p>Cigarettes, vapes, snus, nicotine pouches or other tobacco and nicotine. You pick one, and the tracking and the coaching follow it.</p></details>
+      <details class="reveal"><summary>Which languages does it speak?</summary><p>The app, the voice samples and the built-in rescue guide are in English. Your coach can also write and speak personal messages in Spanish, German, French, Italian, Portuguese, Arabic, Turkish or Polish.</p></details>
+      <details class="reveal"><summary>Who is it for?</summary><p>Adults. QuitVox is for people aged 18 and over.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="">QuitVox</a>
+    <div class="links">
+      <a href="https://stringcode.io/quitvox/support/">Support</a>
+      <a href="https://stringcode.io/quitvox/privacy/">Privacy Policy</a>
+      <a href="https://stringcode.io/quitvox/tos/">Terms of Use</a>
+      <a href="https://stringcode.io/quitvox/delete/">Delete your data</a>
+      <a href="mailto:quitvox@stringcode.io">quitvox@stringcode.io</a>
+    </div>
+    <p>QuitVox is not a medical device and does not diagnose, treat, cure or prevent any medical condition. © 2026 Stringcode OÜ, Tallinn, Estonia.</p>
+  </div>
+</footer>
+
+<script>
+// ----- coaches -----
+const coaches = [
+  { id: 'balanced', name: 'Balanced', free: true, c: '#38BDF8', desc: 'Steady, practical, supportive.', voice: 'Clear grounded voice', quote: 'You are not starting over. You are continuing.' },
+  { id: 'calm', name: 'Calm Support', free: true, c: '#86C79A', desc: 'Warm, steady, reassuring.', voice: 'Warm supportive voice', quote: 'One craving at a time. You are safe, and this will pass.' },
+  { id: 'drill', name: 'Drill Sergeant', c: '#A3A86B', desc: 'Short commands. High discipline.', voice: 'Commanding voice', quote: 'Stand down, craving. Water. Walk. Breathe. Move.' },
+  { id: 'goblinHunter', name: 'Funny Goblin Hunter', c: '#B5D334', desc: 'Roasts cravings. Lifts your mood.', voice: 'Playful energetic voice', quote: 'That nicotine goblin has no long-term plan.' },
+  { id: 'announcer', name: 'Arena Announcer', c: '#FB8B3C', desc: 'Calls your quit like a title fight.', voice: 'Booming ringside voice', quote: 'The champ is STILL standing, folks!' },
+  { id: 'natureDoc', name: 'Nature Documentary', c: '#D9C58B', desc: 'Observes cravings like wild animals.', voice: 'Narrator-style voice', quote: 'Here we observe the craving in its natural habitat.' },
+  { id: 'darkLord', name: 'Dark Lord', c: '#A78BFA', desc: 'Cinematic, dramatic, villain-energy.', voice: 'Deep cinematic voice', quote: 'Your craving is losing power.' },
+];
+const picker = document.getElementById('picker');
+const $ = (id) => document.getElementById(id);
+function show(coach) {
+  document.documentElement.style.setProperty('--accent', coach.c);
+  $('f-img').src = `assets/coach-${coach.id}.jpg`;
+  $('f-name').textContent = coach.name;
+  $('f-desc').textContent = coach.desc;
+  $('f-quote').textContent = coach.quote;
+  $('f-voice').textContent = coach.voice;
+  $('f-tag').textContent = coach.free ? 'Free' : 'Premium';
+  picker.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === coach.id)));
+}
+coaches.forEach((coach) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.id = coach.id;
+  b.style.setProperty('--c', coach.c);
+  b.innerHTML = `<img src="assets/coach-${coach.id}.jpg" alt=""><b>${coach.name}</b><small>${coach.free ? 'Free' : 'Premium'}</small>`;
+  b.addEventListener('click', () => { userPicked = true; show(coach); });
+  picker.appendChild(b);
+});
+let userPicked = false, turn = 0;
+show(coaches[0]);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => { if (!userPicked) show(coaches[++turn % coaches.length]); }, 3600);
+}
+
+// ----- rescue demo -----
+const lines = [
+  'A craving has stepped into the ring, and you are not backing down.',
+  'Put both feet on the floor. One slow breath in.',
+  'It is loud right now. Loud is not the same as strong.',
+  'Halfway. The urge is already past its peak.',
+  'Nothing to win here but the next ten seconds.',
+  'Almost there. Let it go by like weather.',
+];
+const TOTAL = 90, CIRC = 628.3;
+let left = TOTAL, timer = null;
+function paint() {
+  const m = String(Math.floor(left / 60)).padStart(2, '0'), s = String(left % 60).padStart(2, '0');
+  $('time').textContent = `${m}:${s}`;
+  $('bar').style.strokeDashoffset = CIRC * (1 - left / TOTAL);
+}
+function stop(done) {
+  clearInterval(timer); timer = null;
+  $('breath').classList.remove('in');
+  $('go-label').textContent = done ? 'Go again' : 'I’m craving';
+  $('cue').textContent = done ? 'You made it' : 'Try it here';
+  $('caption').textContent = done ? 'That one is behind you. You rode it out.' : 'You can ride this out.';
+  left = TOTAL; if (!done) paint();
+}
+$('go').addEventListener('click', () => {
+  if (timer) { stop(false); return; }
+  left = TOTAL; paint();
+  $('go-label').textContent = 'Stop';
+  const tick = () => {
+    const elapsed = TOTAL - left;
+    const inhale = Math.floor(elapsed / 4) % 2 === 0;
+    $('cue').textContent = inhale ? 'Inhale slowly' : 'Exhale slowly';
+    $('breath').classList.toggle('in', inhale);
+    $('caption').textContent = lines[Math.min(lines.length - 1, Math.floor(elapsed / 15))];
+  };
+  tick();
+  timer = setInterval(() => {
+    left -= 1; paint();
+    if (left <= 0) { stop(true); return; }
+    tick();
+  }, 1000);
+});
+
+// ----- savings calculator -----
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+function calc() {
+  const spend = +$('spend').value, days = +$('days').value;
+  $('spend-out').textContent = spend;
+  $('days-out').textContent = days;
+  $('s-money').textContent = fmt(spend * days);
+  $('s-year').textContent = fmt(spend * 365);
+  $('s-days').textContent = days;
+}
+$('spend').addEventListener('input', calc);
+$('days').addEventListener('input', calc);
+calc();
+
+// ----- reveal on scroll -----
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
